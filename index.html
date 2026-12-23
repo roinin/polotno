@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -35,6 +35,10 @@
 <dialog id="dsheet"><form><h2>Лист внутри листа</h2><label>Что положить <select name="ref"></select></label><input name="name" maxlength="80" autocomplete="off" aria-label="Название листа" placeholder="Название, например Промпты"><div class="act"><button type="button" class="no">Отмена</button><button class="go">Положить</button></div></form></dialog>
 <dialog id="dquick"><form><h2>Быстрая запись</h2><textarea name="text" rows="5" aria-label="Текст заметки" placeholder="О чём подумал?"></textarea><label>На лист <select name="board"></select></label><div class="act"><button type="button" class="no">Отмена</button><button class="go">Записать</button></div></form></dialog>
 <dialog id="dsearch"><input type="search" aria-label="Поиск по всем листам" placeholder="Поиск по всем листам" autocomplete="off"><div class="res"></div></dialog>
+<dialog id="dlogin"><form><h2></h2><p class="say"></p><label>Почта<input name="email" type="email" autocomplete="username" required></label><label>Пароль<input name="pass" type="password" minlength="8" required></label><label class="inv">Код приглашения<input name="invite" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="err" role="alert"></p><div class="act"><button type="button" class="swap"></button><button type="button" class="no">Отмена</button><button class="go"></button></div></form></dialog>
+<dialog id="dcloud"><h2>Общие заметки</h2><p class="say"></p><p class="err" role="alert"></p><div class="acts"></div></dialog>
+<dialog id="dpass"><form><h2>Новый пароль</h2><label>Пароль, минимум 8 символов<input name="pass" type="password" autocomplete="new-password" minlength="8" required></label><p class="err" role="alert"></p><div class="act"><button type="button" class="no">Отмена</button><button class="go">Сменить</button></div></form></dialog>
+<dialog id="dtrash"><h2>Недавно удалённые</h2><div class="res"></div></dialog>
 <div id="toast" role="status"></div>
 <p id="fail" hidden>Не удалось открыть хранилище заметок. Если это приватное окно, открой сайт в обычном. Если нет, перезагрузи страницу.</p>
 </body>

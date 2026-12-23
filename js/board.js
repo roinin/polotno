@@ -786,7 +786,29 @@ addEventListener('paste', e => {
     else create('note', at({ ...make.note(), color: noteColor, w: t.length > 400 ? 360 : 240, html: textToHtml(t) }));
   } else if (files.length) addFiles(files);
 });
-/* проверка чужих данных: резервная копия, буфер обмена */
+/* лист, на котором прямо сейчас что-то пишут или двигают */
+export const working = () => board && (edit || crop || T || waiting.size || op && !op.pinch) ? board.id : null;
+/* Какие заметки сейчас в руках у человека: их облако не трогает, пока он не отпустит */
+export function held(id) {
+  if (!board) return false;
+  if (op && !op.pinch && (sel.has(id) || op.now)) return true;
+  return edit?.id === id || crop?.id === id || !!T?.has(id) || waiting.has(id);
+}
+/* Правки с другого устройства: recs уже лежат на диске, здесь обновляем только экран */
+export function absorb(recs) {
+  if (!board) return; const ids = [];
+  for (const r of recs) {
+    if (held(r.id)) continue; const here = r.board === board.id && !r.del && !(r.type === 'text' && !r.html);
+    if (here) items.set(r.id, clone(r)); else if (items.has(r.id)) { items.delete(r.id); sel.delete(r.id); } else continue;
+    ids.push(r.id); redraw(r.id);
+  }
+  if (!ids.length) return; forget(ids); relink(ids); renderBar(); history(); paint();
+}
+/* отмена не должна затирать то, что пришло с другого устройства */
+function forget(ids) { const s = new Set(ids), trim = l => l.map(c => Object.assign(c.filter(x => !s.has(x.id)), { tag: c.tag, t: c.t })).filter(c => c.length); undoS = trim(undoS); redoS = trim(redoS); }
+export const sheetsChanged = () => { for (const i of items.values()) if (i.type === 'sheet' && els.has(i.id)) fillSheet(i, els.get(i.id)); };
+export const mediaArrived = id => { for (const i of items.values()) if (i.blob === id && els.has(i.id)) redraw(i.id); };
+/* проверка чужих данных: резервная копия, буфер обмена, облако */
 export function clean(list) {
   const n = (v, d) => Number.isFinite(+v) ? +v : d;
   return (Array.isArray(list) ? list : []).filter(i => i && typeof i.id === 'string' && NAMES[i.type]).map(i => {
@@ -850,7 +872,7 @@ addEventListener('pagehide', keep); document.addEventListener('visibilitychange'
 addEventListener('resize', () => { culled = null; paint(); });
 /* правки из соседней вкладки */
 chan?.addEventListener('message', async e => {
-  if (!board || e.data.board !== board.id) return; const b = board;
-  for (const id of e.data.ids) { const it = await db.get('items', id); if (board !== b) return; if (edit?.id === id) { if (it && !it.del) edit.clash = it; continue; } it && !it.del ? items.set(id, it) : (items.delete(id), sel.delete(id)); redraw(id); }
-  relink(e.data.ids); renderBar(); history(); paint();
+  if (!e.data.ids || !board || e.data.board !== board.id) return; const b = board;
+  for (const id of e.data.ids) { let it = await db.get('items', id); if (board !== b) return; if (it && it.board !== b.id) it = null; if (e.data.far && held(id) && edit?.id !== id) continue; if (edit?.id === id) { if (it && !it.del) edit.clash = it; continue; } it && !it.del ? items.set(id, it) : (items.delete(id), sel.delete(id)); redraw(id); }
+  if (e.data.far) forget(e.data.ids); relink(e.data.ids); renderBar(); history(); paint();
 });

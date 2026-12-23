@@ -34,6 +34,7 @@ export async function store(file) {
   await db.write('blobs', [rec]);
   return rec;
 }
+export const forgetMedia = id => cache.delete(id);
 export function media(id) {
   if (!cache.has(id)) { const p = db.get('blobs', id).then(b => b ? {
     full: URL.createObjectURL(b.full), prev: b.prev ? URL.createObjectURL(b.prev) : null,

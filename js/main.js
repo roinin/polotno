@@ -1,6 +1,7 @@
 import * as db from './db.js';
-import { $, btn, calm } from './util.js';
+import { $, btn, calm, toast } from './util.js';
 import { busyNow, openBoard, closeBoard, current, undo, redo, fit, reveal } from './board.js';
+import { startSync, cloudButton, welcome } from './cloud.js';
 import { renderHome, tree, INBOX, rename, quick, search, menu, backup, restore } from './home.js';
 
 const root = document.documentElement;
@@ -18,7 +19,7 @@ $('#left').prepend(btn('back', 'Назад', back)); $('#crumb').onclick = back;
 $('#right').append(btn('search', 'Найти (Ctrl+F)', find), btn('undo', 'Отменить (Ctrl+Z)', undo), btn('redo', 'Вернуть (Ctrl+Shift+Z)', redo), btn('fit', 'Показать весь лист (Shift+1)', () => fit()));
 $('#right').children[1].id = 'undo'; $('#right').children[2].id = 'redo';
 $('#name').onclick = () => current().id !== INBOX && rename(current(), () => { $('#name').textContent = document.title = current().name; });
-$('#htools').append(btn('search', 'Найти (Ctrl+F)', find), btn('more', 'Меню', e => menu(e.currentTarget, [
+$('#htools').append(cloudButton(), btn('search', 'Найти (Ctrl+F)', find), btn('more', 'Меню', e => menu(e.currentTarget, [
   ...[['auto', 'Тема как в системе'], ['light', 'Светлая тема'], ['dark', 'Тёмная тема']].filter(([t]) => t !== (localStorage.theme || 'auto')).map(([t, n]) => [n, () => { theme(t); renderHome(); }]),
   ['Сохранить копию в файл', backup], ['Загрузить копию', restore]])));
 $('#first').onclick = () => rename(null); $('#quick').onclick = quick;
@@ -58,7 +59,17 @@ function route() {
   }).catch(e => { console.error(e); $('#fail').hidden = false; });
 }
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (trail.at(-2) === h && trail.length > 1) trail.pop(); else if (trail.at(-1) !== h) trail.push(h); route(); });
-chain = show().then(() => { if (new URLSearchParams(location.search).has('quick')) { history.replaceState(null, '', location.pathname); quick(); } setTimeout(() => db.sweep().catch(() => {}), 4000); })
+/* Пришли правки с другого устройства: обновляем главную или уходим с удалённого листа */
+let hm; const freshHome = () => { clearTimeout(hm); hm = setTimeout(() => { if (current()) return; if ($('dialog[open],.menu')) freshHome(); else renderHome(); }, 400); };
+startSync({
+  boards(recs) {
+    const c = current(); if (!c) return freshHome();
+    const r = recs.find(b => b.id === c.id); if (!r) return;
+    if (r.del) { up = ''; location.replace('#'); toast('Этот лист удалили на другом устройстве'); } else if (r.name !== c.name) { c.name = r.name; $('#name').textContent = document.title = r.name; }
+  },
+  reset() { closeBoard().then(() => location.replace(location.pathname)); },
+});
+chain = show().then(() => { welcome(); if (new URLSearchParams(location.search).has('quick')) { history.replaceState(null, '', location.pathname); quick(); } setTimeout(() => db.sweep().catch(() => {}), 4000); })
   .catch(e => { console.error(e); $('#fail').hidden = false; });
 /* Обновления приходят сами: проверяем при возврате в приложение и раз в минуту.
    Перезагружаемся, только когда человек ничего не пишет и не двигает. */

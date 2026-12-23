@@ -23,7 +23,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{border:0;backgrou
 /* главная */
 #home{max-width:1240px;margin:auto;min-height:100%;padding:calc(28px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-left)) calc(110px + env(safe-area-inset-bottom))}
 #home header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-h1{font-size:17px;line-height:1.3;margin:0;font-weight:500;color:var(--dim)}#htools{display:flex;gap:4px}
+h1{font-size:17px;line-height:1.3;margin:0;font-weight:500;color:var(--dim)}#htools{display:flex;gap:4px;align-items:center}
 #none{max-width:440px;margin:0 0 32px}#none p{color:var(--dim);margin:0 0 18px;font-size:17px}
 #none:not([hidden])~#grid{display:none}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 22px}
@@ -120,3 +120,10 @@ mark{background:var(--c-yellow);color:var(--on-note)}
 @media(max-width:639px){#toast{bottom:auto;top:calc(64px + env(safe-area-inset-top))}}
 #stage.linking,#stage.linking *{cursor:crosshair}
 .meta .tap{cursor:pointer;flex:1;min-width:0}
+/* облако */
+#cloud{padding:0 12px;height:36px;border-radius:8px;color:var(--dim);font-size:15px;white-space:nowrap}#cloud[data-s=out],#cloud[data-s=auth]{color:var(--fg);font-weight:600}@media(hover:hover){#cloud:hover{background:var(--hover)}}
+#dcloud .err{margin-bottom:12px;color:var(--fg)}dialog .say{margin:-4px 0 16px;color:var(--dim)}dialog .err{margin:0;color:var(--ink-red)}dialog .err:empty{display:none}#dlogin label,#dpass label{display:block;color:var(--dim);font-size:14px;margin-bottom:12px}#dlogin label input,#dpass label input{margin-top:4px;color:var(--fg)}
+#dlogin .swap{margin-right:auto;padding:10px 0;color:var(--dim);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.acts button{display:block;width:100%;text-align:left;padding:12px;border-radius:8px}.acts{margin:0 -12px -8px}@media(hover:hover){.acts button:hover{background:var(--hover)}}
+#dtrash .res{max-height:min(64vh,560px)}.del{display:flex;gap:12px;align-items:center;padding:10px 0}.del div{flex:1;min-width:0}.del b,.del small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.del b{font-weight:500}.del small{color:var(--dim);font-size:13px}.del button{padding:8px 12px;border-radius:8px;font-weight:600;background:var(--hover)}
+@media(max-width:639px){#cloud{height:44px;padding:0 8px}}
