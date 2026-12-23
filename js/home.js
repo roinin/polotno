@@ -61,7 +61,7 @@ export async function renderHome() {
   const cards = bs.map(b => {
     const list = by.get(b.id), cv = h('canvas', { 'aria-hidden': 'true' });
     const open = h('a', { class: 'cover', href: '#' + b.id, 'aria-label': 'Открыть лист «' + b.name + '»', onclick: () => { open.style.viewTransitionName = 'sheet'; } }, cv, !list.length && h('span', {}, 'Пустой лист'));
-    return h('article', { class: 'card', 'data-b': b.id }, open, h('div', { class: 'meta' }, h('div', { class: 'go', onclick: () => open.click() }, h('h2', {}, b.name), h('p', {}, (list.length ? plural(list.filter(i => i.type !== 'arrow').length, 'заметка', 'заметки', 'заметок') : 'пока пусто') + ', ' + ago(b.upd))), b.id !== INBOX && btn('more', 'Действия с листом «' + b.name + '»', e => menu(e.currentTarget, [['Переименовать', () => rename(b)], ['Удалить лист', () => removeBoard(b)]]))));
+    return h('article', { class: 'card', 'data-b': b.id }, open, h('div', { class: 'meta' }, h('div', { class: 'tap', onclick: () => open.click() }, h('h2', {}, b.name), h('p', {}, (list.length ? plural(list.filter(i => i.type !== 'arrow').length, 'заметка', 'заметки', 'заметок') : 'пока пусто') + ', ' + ago(b.upd))), b.id !== INBOX && btn('more', 'Действия с листом «' + b.name + '»', e => menu(e.currentTarget, [['Переименовать', () => rename(b)], ['Удалить лист', () => removeBoard(b)]]))));
   });
   grid.replaceChildren(...cards, h('button', { type: 'button', class: 'new', onclick: () => rename(null) }, h('span', { html: icon('plus') }), 'Новый лист'));
   $('#none').hidden = bs.length > 0;

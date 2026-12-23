@@ -119,4 +119,4 @@ mark{background:var(--c-yellow);color:var(--on-note)}
 .card{min-width:0}.offstage{position:fixed;left:-9999px;top:0;width:300px}
 @media(max-width:639px){#toast{bottom:auto;top:calc(64px + env(safe-area-inset-top))}}
 #stage.linking,#stage.linking *{cursor:crosshair}
-.meta .go{cursor:pointer;flex:1;min-width:0}
+.meta .tap{cursor:pointer;flex:1;min-width:0}
