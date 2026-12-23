@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Полотно">
+<title>Полотно</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<main id="home" hidden>
+  <header><h1>Полотно</h1><div id="htools"></div></header>
+  <section id="none" hidden><p>Лист - это одна тема без границ: дела, идеи, что угодно. Создай первый и клади на него текст, фото, списки и рисунки.</p><button type="button" id="first" class="go">Создать лист</button></section>
+  <div id="grid"></div>
+  <button type="button" id="quick">Быстрая запись</button>
+</main>
+<main id="board" hidden>
+  <div id="stage" data-tool="select"><div id="world"></div><div id="over"></div></div>
+  <p id="hint" hidden>Выбери инструмент снизу или дважды нажми на лист</p>
+  <div id="left" class="panel"><button type="button" id="crumb" hidden></button><button type="button" id="name" title="Переименовать лист"></button></div>
+  <div id="right" class="panel"></div>
+  <div id="bar" class="panel" role="toolbar" aria-label="Действия с выделенным"></div>
+  <div id="pen" class="panel" role="toolbar" aria-label="Настройки рисования" inert></div>
+  <div id="dock" class="panel" role="toolbar" aria-label="Инструменты"></div>
+  <div id="zooms" class="panel"><button type="button" id="zout" class="ib" aria-label="Отдалить">−</button><button type="button" id="zoom" title="Вернуть 100%">100%</button><button type="button" id="zin" class="ib" aria-label="Приблизить">+</button></div>
+</main>
+<dialog id="dname"><form><h2></h2><input name="name" maxlength="80" autocomplete="off" aria-label="Название листа" placeholder="Например, Дела"><div class="act"><button type="button" class="no">Отмена</button><button class="go">Создать</button></div></form></dialog>
+<dialog id="dsheet"><form><h2>Лист внутри листа</h2><label>Что положить <select name="ref"></select></label><input name="name" maxlength="80" autocomplete="off" aria-label="Название листа" placeholder="Название, например Промпты"><div class="act"><button type="button" class="no">Отмена</button><button class="go">Положить</button></div></form></dialog>
+<dialog id="dquick"><form><h2>Быстрая запись</h2><textarea name="text" rows="5" aria-label="Текст заметки" placeholder="О чём подумал?"></textarea><label>На лист <select name="board"></select></label><div class="act"><button type="button" class="no">Отмена</button><button class="go">Записать</button></div></form></dialog>
+<dialog id="dsearch"><input type="search" aria-label="Поиск по всем листам" placeholder="Поиск по всем листам" autocomplete="off"><div class="res"></div></dialog>
+<div id="toast" role="status"></div>
+<p id="fail" hidden>Не удалось открыть хранилище заметок. Если это приватное окно, открой сайт в обычном. Если нет, перезагрузи страницу.</p>
+</body>
+</html>
